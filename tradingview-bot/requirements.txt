@@ -1,0 +1,47 @@
+# TradingView Analysis Bot Dependencies
+# Install with: pip install -r requirements.txt
+
+# Web scraping and HTTP requests
+requests>=2.31.0
+websocket-client>=1.7.0
+beautifulsoup4>=4.12.3
+
+# Technical Analysis
+pandas>=2.1.4
+numpy>=1.26.3
+ta>=0.11.0
+pandas-ta>=0.3.14b
+
+# Auto-clicker / Mouse automation (EO Clicker)
+pyautogui>=0.9.54
+pynput>=1.7.6
+pillow>=10.2.0
+
+# Browser automation (optional - for TradingView interaction)
+selenium>=4.16.0
+webdriver-manager>=4.0.1
+
+# Real-time data
+python-binance>=1.0.19
+yfinance>=0.2.36
+ccxt>=4.2.19
+
+# Async support
+asyncio-throttle>=1.0.2
+aiohttp>=3.9.1
+
+# Configuration
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+
+# Logging and notifications
+colorama>=0.4.6
+plyer>=2.1.0
+
+# OCR for screen reading (optional)
+pytesseract>=0.3.10
+opencv-python>=4.9.0.80
+
+# Discord/Telegram notifications (optional)
+discord.py>=2.3.2
+python-telegram-bot>=20.7

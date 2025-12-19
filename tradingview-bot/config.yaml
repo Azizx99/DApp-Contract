@@ -1,0 +1,125 @@
+# TradingView Analysis Bot Configuration
+
+# Symbol settings
+symbols:
+  - symbol: "BTCUSDT"
+    exchange: "BINANCE"
+    timeframes: ["1m", "5m", "15m", "1h", "4h"]
+  - symbol: "ETHUSDT"
+    exchange: "BINANCE"
+    timeframes: ["1m", "5m", "15m", "1h"]
+  - symbol: "AAPL"
+    exchange: "NASDAQ"
+    timeframes: ["5m", "15m", "1h", "1D"]
+
+# Analysis settings
+analysis:
+  # Technical indicators to use
+  indicators:
+    rsi:
+      enabled: true
+      period: 14
+      overbought: 70
+      oversold: 30
+    macd:
+      enabled: true
+      fast: 12
+      slow: 26
+      signal: 9
+    ema:
+      enabled: true
+      periods: [9, 21, 50, 200]
+    bollinger:
+      enabled: true
+      period: 20
+      std_dev: 2
+    volume:
+      enabled: true
+      period: 20
+    atr:
+      enabled: true
+      period: 14
+    stochastic:
+      enabled: true
+      k_period: 14
+      d_period: 3
+    supertrend:
+      enabled: true
+      period: 10
+      multiplier: 3
+
+  # Signal generation rules
+  signals:
+    # Minimum indicators agreeing for signal
+    min_confirmations: 3
+    # Signal strength threshold (0-100)
+    strength_threshold: 60
+
+# EO Clicker settings
+eo_clicker:
+  enabled: true
+  # Delay before clicking (milliseconds)
+  click_delay_ms: 100
+  # Screen positions for buy/sell buttons (x, y)
+  buy_button:
+    x: 1200
+    y: 650
+  sell_button:
+    x: 1350
+    y: 650
+  # Amount/lot size button positions
+  amount_buttons:
+    small:
+      x: 900
+      y: 500
+    medium:
+      x: 1000
+      y: 500
+    large:
+      x: 1100
+      y: 500
+  # Confirmation button
+  confirm_button:
+    x: 1100
+    y: 750
+  # Safety features
+  safety:
+    require_confirmation: true
+    max_clicks_per_minute: 10
+    cooldown_seconds: 5
+
+# Risk management
+risk:
+  max_position_size: 1000
+  stop_loss_percent: 2.0
+  take_profit_percent: 4.0
+  max_daily_trades: 20
+  max_daily_loss: 500
+
+# Notifications
+notifications:
+  discord:
+    enabled: false
+    webhook_url: ""
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id: ""
+  desktop:
+    enabled: true
+    sound: true
+
+# Logging
+logging:
+  level: "INFO"
+  file: "bot.log"
+  console: true
+
+# Data refresh rate (seconds)
+refresh_rate: 5
+
+# Trading hours (UTC)
+trading_hours:
+  enabled: false
+  start: "08:00"
+  end: "22:00"
