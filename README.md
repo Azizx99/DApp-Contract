@@ -69,6 +69,51 @@ netlify dev --target-port 4321
 
 If your browser doesn't navigate to the site automatically, visit [localhost:8888](http://localhost:8888).
 
+## TradingView Analysis Bot
+
+This project includes a sophisticated TradingView analysis bot that can automatically analyze charts and execute trades using multiple detection methods and an EO (Event-Observer) clicker system.
+
+### Quick Start
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Run the bot:**
+   ```bash
+   npm run bot
+   ```
+
+3. **Test webhook (in another terminal):**
+   ```bash
+   curl -X POST http://localhost:3000/webhook \
+     -H "Content-Type: application/json" \
+     -d '{"symbol":"BTCUSDT","message":"BUY signal","price":50000}'
+   ```
+
+### Documentation
+
+- **[Bot Setup Guide](./BOT_SETUP_GUIDE.md)** - Complete explanation of how TradingView bots work
+- **[Bot README](./src/bot/README.md)** - Technical documentation and API reference
+- **[TradingView Bot Explanation](./TRADINGVIEW_BOT_EXPLANATION.md)** - High-level overview
+
+### Features
+
+- 🔍 Multiple signal detection methods (webhooks, browser automation)
+- ⚡ EO Clicker system for instant trade execution
+- 📊 Real-time TradingView chart monitoring
+- 🤖 Automated trade execution
+- 🔄 Support for custom Pine Script strategies
+
+### Important Notes
+
+⚠️ **This bot is for educational purposes only.** Always:
+- Test thoroughly before live trading
+- Use proper risk management
+- Check broker's terms of service
+- Never share webhook URLs publicly
+
 ## Support
 
 If you get stuck along the way, get help in our [support forums](https://answers.netlify.com/).
